@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#05060f">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="description" content="MATHPULSE AI — a research-backed CBSE Class 10 Mathematics question predictor. Practice smarter. Predict better. Score higher.">
+  <title>MATHPULSE AI · CBSE Class 10 Maths Predictor</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/styles.css">
+  <meta property="og:title" content="MATHPULSE AI · CBSE Class 10 Maths Predictor">
+  <meta property="og:description" content="A research-backed CBSE Class 10 Mathematics study workspace. Independent, transparent and local-first.">
+  <meta property="og:type" content="website">
+</head>
+<body>
+  <a class="skip-link" href="#app">Skip to content</a>
+
+  <div class="ambient" aria-hidden="true">
+    <div class="ambient-orb orb-a"></div>
+    <div class="ambient-orb orb-b"></div>
+    <div class="ambient-orb orb-c"></div>
+    <div class="ambient-grid"></div>
+  </div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <div class="brand">
+        <a class="brand-mark" href="#/dashboard" aria-label="MATHPULSE AI home">
+          <span class="brand-glyph">
+            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path d="M6 22.5 12.5 9l5 9L22 6l4 8.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="26" cy="24" r="3" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>MATHPULSE<span>AI</span></strong>
+            <small>CBSE Class 10 · Maths</small>
+          </span>
+        </a>
+        <button class="icon-btn sidebar-close" id="sidebar-close" aria-label="Close navigation">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      <nav class="nav" id="main-nav"></nav>
+
+      <div class="sidebar-card">
+        <div class="sidebar-card-head">
+          <span class="pulse-dot"></span>
+          <span>Prediction engine</span>
+        </div>
+        <p>Ranked from official CBSE papers, syllabus weightage and a dated web snapshot.</p>
+        <a class="sidebar-link" href="#/predictions">Open model card <span aria-hidden="true">→</span></a>
+      </div>
+
+      <div class="sidebar-foot">
+        <span class="status-dot"></span>
+        <span>Local-first · No keys needed</span>
+      </div>
+    </aside>
+
+    <div class="sidebar-scrim" id="sidebar-scrim" hidden></div>
+
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+          <div class="crumb" id="crumb">
+            <span class="crumb-root">Workspace</span>
+            <span class="crumb-sep">/</span>
+            <span class="crumb-current">Dashboard</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <form class="global-search" id="global-search" role="search">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <input id="global-search-input" type="search" placeholder="Search a concept, chapter or question…" autocomplete="off" aria-label="Search questions">
+            <kbd>/</kbd>
+          </form>
+
+          <div class="stream-toggle" id="stream-toggle" role="group" aria-label="Select paper stream">
+            <button type="button" data-stream="Standard" class="active">Standard</button>
+            <button type="button" data-stream="Basic">Basic</button>
+          </div>
+
+          <div class="streak-pill" id="streak-pill" title="Study streak">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3c1.8 3.4 4.5 5.2 4.5 8.6A4.5 4.5 0 0 1 12 16a4.5 4.5 0 0 1-4.5-4.4C7.5 8.2 10.2 6.4 12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 21c-2.2 0-3.6-1.5-3.6-3.4 0-1.8 1.4-2.8 3.6-5 2.2 2.2 3.6 3.2 3.6 5C15.6 19.5 14.2 21 12 21Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            <span id="streak-count">0</span><small>day streak</small>
+          </div>
+
+          <a class="btn btn-primary btn-sm topbar-cta" href="#/exam">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 6v6l4 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.7"/></svg>
+            Exam mode
+          </a>
+        </div>
+      </header>
+
+      <main id="app" tabindex="-1">
+        <div class="boot-screen">
+          <div class="boot-logo">M<span>P</span></div>
+          <div class="boot-line"><span></span></div>
+          <p>Calibrating the prediction engine…</p>
+        </div>
+      </main>
+
+      <footer class="app-footer">
+        <span>MATHPULSE AI · Independent study tool. Not affiliated with CBSE.</span>
+        <span class="footer-links">
+          <a href="#/predictions">Methodology</a>
+          <a href="#/formulas">Formula sheet</a>
+          <a href="#/progress">My data</a>
+          <a href="#/about">About &amp; privacy</a>
+        </span>
+      </footer>
+    </div>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite" aria-atomic="false"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
